@@ -1,8 +1,8 @@
 cask "navql" do
-  version "0.4.20"
-  sha256 "0b841f11b123ca74e619441981c34a5a445e9e86d69b9d1b6cc6214dc1a344f8"
+  version "0.9.0"
+  sha256 "d2af3f0b062f94596c35cdc8f604deb793e5bbb444d05f99753884ba1649a1a3"
 
-  url "https://github.com/navql/releases/releases/download/v#{version}/NavQL-#{version}-arm64.dmg",
+  url "https://github.com/navql/releases/releases/download/v#{version}/NavQL-#{version}-universal.dmg",
       verified: "github.com/navql/releases/"
   name "NavQL"
   desc "Database client for PostgreSQL, MySQL, SQL Server, MongoDB, Redis and SQLite"
@@ -14,12 +14,12 @@ cask "navql" do
   end
 
   auto_updates true
-  depends_on arch: :arm64
-  depends_on macos: :ventura
+  depends_on macos: :monterey
 
   app "NavQL.app"
 
   zap trash: [
+    "~/Library/Application Support/com.navql.desktop",
     "~/Library/Application Support/NavQL",
     "~/Library/Caches/com.navql.desktop",
     "~/Library/Caches/com.navql.desktop.ShipIt",
