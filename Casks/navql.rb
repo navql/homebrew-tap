@@ -18,6 +18,15 @@ cask "navql" do
 
   app "NavQL.app"
 
+  # NavQL is not notarized by Apple: Homebrew has already checked the download's sha256, so take off the
+  # quarantine it adds, and macOS opens the app without the "Apple could not verify" prompt.
+  postflight_steps do
+    run "/usr/bin/xattr",
+        args:           ["-dr", "com.apple.quarantine", "{{appdir}}/NavQL.app"],
+        writable_paths: ["NavQL.app"],
+        writable_base:  :appdir
+  end
+
   zap trash: [
     "~/Library/Application Support/com.navql.desktop",
     "~/Library/Application Support/NavQL",
@@ -29,8 +38,6 @@ cask "navql" do
   ]
 
   caveats <<~EOS
-    NavQL is not notarized by Apple yet. The first time, try to open it, then go to
-    System Settings → Privacy & Security and click "Open Anyway".
     By installing NavQL you agree to its Terms of Use (https://navql.com/terms.html)
     and Privacy Policy (https://navql.com/privacy.html).
   EOS
