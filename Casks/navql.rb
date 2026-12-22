@@ -1,6 +1,6 @@
 cask "navql" do
-  version "0.9.6"
-  sha256 "370606f2feb2817615a553133cbd37ce7dcc667cb5a0536ccc11ac84cff99d96"
+  version "0.9.7"
+  sha256 "a3b802c06bd21b98f17528767c50fdc04f099345f8fb7f015c30b23a711f651f"
 
   url "https://github.com/navql/releases/releases/download/v#{version}/NavQL-#{version}-universal.dmg",
       verified: "github.com/navql/releases/"
