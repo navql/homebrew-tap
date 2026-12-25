@@ -1,7 +1,7 @@
 # Keeps Casks/navql.rb on the latest NavQL release: version and the .dmg's sha256.
 # Runs every 3 hours, by hand, or when the release process calls it
-# (gh workflow run update-cask.yml -R navql/homebrew-tap). Nothing changes until the macOS .dmg
-# of a new release is published.
+# (gh workflow run update-cask.yml -R navql/homebrew-tap). A release without the macOS .dmg
+# fails the run: scripts/release.sh publishes every file at once.
 name: Update cask
 
 on:
@@ -23,8 +23,8 @@ jobs:
           version=${tag#v}
           current=$(sed -n 's/^  version "\(.*\)"/\1/p' Casks/navql.rb)
           if [ "$version" = "$current" ]; then echo "already $current"; exit 0; fi
-          url="https://github.com/navql/releases/releases/download/$tag/NavQL-$version-arm64.dmg"
-          if ! curl -fsSL -o navql.dmg "$url"; then echo "$tag has no macOS .dmg yet"; exit 0; fi
+          url="https://github.com/navql/releases/releases/download/$tag/NavQL-$version-universal.dmg"
+          if ! curl -fsSL -o navql.dmg "$url"; then echo "::error::$tag has no NavQL-$version-universal.dmg"; exit 1; fi
           sha=$(sha256sum navql.dmg | cut -d' ' -f1)
           rm navql.dmg
           sed -i "s/^  version \".*\"/  version \"$version\"/; s/^  sha256 \".*\"/  sha256 \"$sha\"/" Casks/navql.rb
