@@ -1,6 +1,6 @@
 cask "navql" do
-  version "0.9.9"
-  sha256 "c60de7036e3bca6a76ca2a19520cffefef15840f1dc47107ad93b27769592e74"
+  version "0.9.10"
+  sha256 "72a4242de1d68ad317714677e864a5f974f4c3fbc4d37ee41c1c3f84ed891726"
 
   url "https://github.com/navql/releases/releases/download/v#{version}/NavQL-#{version}-universal.dmg",
       verified: "github.com/navql/releases/"
@@ -17,15 +17,6 @@ cask "navql" do
   depends_on macos: :monterey
 
   app "NavQL.app"
-
-  # NavQL is not notarized by Apple: Homebrew has already checked the download's sha256, so take off the
-  # quarantine it adds, and macOS opens the app without the "Apple could not verify" prompt.
-  postflight_steps do
-    run "/usr/bin/xattr",
-        args:           ["-dr", "com.apple.quarantine", "{{appdir}}/NavQL.app"],
-        writable_paths: ["NavQL.app"],
-        writable_base:  :appdir
-  end
 
   zap trash: [
     "~/Library/Application Support/com.navql.desktop",
